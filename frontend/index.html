@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝石折射率物理模拟器</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="header">
+            <h1>💎 宝石折射率物理模拟器</h1>
+            <p class="subtitle">Gem Refraction Physics Simulator</p>
+        </div>
+
+        <div id="main-container">
+            <div id="sidebar">
+                <div class="panel">
+                    <h2>选择宝石</h2>
+                    <select id="gem-select">
+                    </select>
+                    <div id="gem-info" class="gem-info">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>光线参数</h2>
+                    <div class="control-group">
+                        <label for="angle-slider">入射角: <span id="angle-value">45</span>°</label>
+                        <input type="range" id="angle-slider" min="0" max="89" value="45" step="0.5">
+                    </div>
+                    <div class="control-group">
+                        <label for="wavelength-slider">波长: <span id="wavelength-value">589.3</span> nm</label>
+                        <input type="range" id="wavelength-slider" min="380" max="780" value="589.3" step="0.1">
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="dispersion-toggle"> 启用色散
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label for="facet-slider">顶面倾角: <span id="facet-value">0</span>°</label>
+                        <input type="range" id="facet-slider" min="0" max="45" value="0" step="1">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>计算结果</h2>
+                    <div id="results" class="results">
+                        <div class="result-row">
+                            <span>折射率:</span>
+                            <span id="result-refractive-index">--</span>
+                        </div>
+                        <div class="result-row">
+                            <span>折射角:</span>
+                            <span id="result-refracted-angle">--</span>°
+                        </div>
+                        <div class="result-row">
+                            <span>临界角:</span>
+                            <span id="result-critical-angle">--</span>°
+                        </div>
+                        <div class="result-row">
+                            <span>色散值:</span>
+                            <span id="result-dispersion">--</span>
+                        </div>
+                        <div class="result-row tir-warning" id="tir-warning" style="display:none;">
+                            <span>⚠️ 全反射!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>光谱分析</h2>
+                    <div id="spectrum-container">
+                        <canvas id="spectrum-canvas" width="280" height="40"></canvas>
+                    </div>
+                    <div id="spectrum-legend" class="spectrum-legend">
+                    </div>
+                </div>
+            </div>
+
+            <div id="viewport">
+                <div id="three-container"></div>
+                <div id="viewport-overlay">
+                    <div id="view-controls">
+                        <button id="btn-reset-view" title="重置视角">🔄</button>
+                        <button id="btn-auto-rotate" title="自动旋转">🔃</button>
+                    </div>
+                    <div id="gem-label"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer">
+            <p>教学演示工具 | 基于斯涅尔定律 & 柯西色散公式</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="src/js/GemScene.js"></script>
+    <script src="src/js/LightRay.js"></script>
+    <script src="src/js/ControlPanel.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>
